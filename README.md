@@ -4,7 +4,7 @@
 ## 6. Implementation of string manipulation.
 # Ex.No:11
   Formulate a C program to convert a given decimal number into its binary equivalent and display it.
-# Date : 
+# Date : 11-12-2026
 # Aim:
 To formulate a C program to convert a decimal number into its binary equivalent and display it.
 # Algorithm:
@@ -28,7 +28,42 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+```
+#include <stdio.h>
+
+int main()
+{
+    int num, binary[32], i = 0;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+
+    if(num == 0)
+    {
+        printf("Binary equivalent = 0");
+        return 0;
+    }
+
+    while(num > 0)
+    {
+        binary[i] = num % 2;
+        num = num / 2;
+        i++;
+    }
+
+    printf("Binary equivalent = ");
+
+    for(i = i - 1; i >= 0; i--)
+    {
+        printf("%d", binary[i]);
+    }
+
+    return 0;
+}
+```
 # Output:
+<img width="255" height="56" alt="image" src="https://github.com/user-attachments/assets/6f2d0015-1558-413a-94b8-991ea1282473" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -37,7 +72,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-3- Module 3 - FoC
 # Ex.No:12
   Develop a C program to read a matrix and find its saddle point. A saddle point is an element that is the minimum in its row and also the maximum in its column. If such an element exists, display its position and value.
-# Date : 
+# Date : 11-12-2026
 # Aim:
   To develop a C program that inputs a matrix, checks each row for its minimum element, verifies whether that element is also the maximum in its corresponding column, and displays the saddle point and its position if it exists.
 # Algorithm:
@@ -67,7 +102,77 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], m, i, j, k;
+    int min, max, found = 0;
+
+    printf("Enter the order of matrix: ");
+    scanf("%d", &m);
+
+    printf("Enter matrix elements:\n");
+
+    for(i = 0; i < m; i++)
+    {
+        for(j = 0; j < m; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("Matrix:\n");
+
+    for(i = 0; i < m; i++)
+    {
+        for(j = 0; j < m; j++)
+        {
+            printf("%d ", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    for(i = 0; i < m; i++)
+    {
+        min = a[i][0];
+        int col = 0;
+
+        for(j = 1; j < m; j++)
+        {
+            if(a[i][j] < min)
+            {
+                min = a[i][j];
+                col = j;
+            }
+        }
+
+        max = a[0][col];
+
+        for(k = 1; k < m; k++)
+        {
+            if(a[k][col] > max)
+                max = a[k][col];
+        }
+
+        if(min == max)
+        {
+            printf("Saddle Point = %d\n", min);
+            printf("Position = %d %d\n", i + 1, col + 1);
+            found = 1;
+        }
+    }
+
+    if(found == 0)
+        printf("No Saddle Point Found");
+
+    return 0;
+}
+```
 # Output:
+<img width="305" height="336" alt="image" src="https://github.com/user-attachments/assets/0b2889c8-64fa-48ab-9fac-200aa345e9ec" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -76,7 +181,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-3- Module 3 - FoC
 # Ex.No:13
   Formulate a C program to reverse a string entered by the user and display the reversed string.
-# Date : 
+# Date : 11-12-2026
 # Aim:
   To formulate a C program that reads a string from the user, reverses it, and prints the reversed string.
 # Algorithm:
@@ -101,7 +206,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+```
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char s[100], d[100];
+    int i, j = 0, n;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+
+    n = strlen(s);
+
+    for(i = n - 1; i >= 0; i--)
+    {
+        d[j] = s[i];
+        j++;
+    }
+
+    d[j] = '\0';
+
+    printf("Reversed string = %s", d);
+
+    return 0;
+}
+```
 # Output:
+<img width="267" height="55" alt="image" src="https://github.com/user-attachments/assets/c5b4abbb-134f-49a4-8a5b-69611c5fc804" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -109,7 +243,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-3- Module 3 - FoC
 # Ex.No:14
   Formulate a C program to count the frequency of each character in a given string and display the count of every character.
-# Date : 
+# Date : 11-12-2026
 # Aim:
   To formulate a C program that accepts a string from the user and calculates the frequency of each character in the string.
 # Algorithm:
@@ -135,7 +269,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+```
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char s[100];
+    int visited[256] = {0};
+    int i, j, count, n;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+
+    n = strlen(s);
+
+    for(i = 0; i < n; i++)
+    {
+        if(visited[(unsigned char)s[i]] == 0)
+        {
+            count = 0;
+
+            for(j = 0; j < n; j++)
+            {
+                if(s[i] == s[j])
+                    count++;
+            }
+
+            printf("%c = %d\n", s[i], count);
+
+            visited[(unsigned char)s[i]] = 1;
+        }
+    }
+
+    return 0;
+}
+```
 # Output:
+<img width="207" height="155" alt="image" src="https://github.com/user-attachments/assets/d7b8de59-b377-4213-b871-0a8a42e61140" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -144,7 +316,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-3- Module 3 - FoC
 # Ex.No:15
   Formulate a C program to remove duplicate words from a given string and display the string with only unique words.
-# Date : 
+# Date : 11-12-2026
 # Aim:
   To formulate a C program to remove duplicate words from a given string and display the string with only unique words.
 # Algorithm:
@@ -169,7 +341,57 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+```
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[200], words[100][50];
+    char *token;
+    int i, j, count = 0, found;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", str);
+
+    token = strtok(str, " ");
+
+    while(token != NULL)
+    {
+        found = 0;
+
+        for(i = 0; i < count; i++)
+        {
+            if(strcmp(words[i], token) == 0)
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        if(found == 0)
+        {
+            strcpy(words[count], token);
+            count++;
+        }
+
+        token = strtok(NULL, " ");
+    }
+
+    printf("String after removing duplicate words:\n");
+
+    for(i = 0; i < count; i++)
+    {
+        printf("%s ", words[i]);
+    }
+
+    return 0;
+}
+```
+
 # Output:
+<img width="442" height="100" alt="image" src="https://github.com/user-attachments/assets/e5207fae-0b8f-4edd-ade6-667e91055061" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
